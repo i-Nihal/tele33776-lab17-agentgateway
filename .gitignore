@@ -1,0 +1,20 @@
+# Secrets
+.env
+*.pem
+*.key
+# Runtime data (SQLite DB has prompts, logs and budget usage)
+data/
+*.db
+*.db-shm
+*.db-wal
+logs/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+# Lab 17 extras
+.env.*
+!.env.example
+.mcp.json
+.claude/
+*.sqlite
