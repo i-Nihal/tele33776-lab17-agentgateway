@@ -55,6 +55,9 @@ ui:
 llm:
   gateways: default
   policies:
+    timeout:
+      requestTimeout: 30m
+      backendRequestTimeout: 30m
     # Virtual keys. Clients send "Authorization: Bearer <virtual key>".
     # Store ONLY the SHA-256 hash of each key here, never the raw key:
     # scripts/hash-key.sh prints the sha256 hash of a key.
@@ -89,8 +92,27 @@ llm:
           onBudgetExceeded: Block
 
     # PII protection: mask before the model sees the prompt, and mask the answer on the way back.
+    # PART 8 FEATURE 2: per-key request rate limit (token bucket).
+    # Each virtual key (apiKey.name) gets 10 requests, refilled with 10 every minute.
+    # Request 11 inside the same minute gets HTTP 429 before it reaches Ollama.
+    localRateLimit:
+    - type: requests
+      key: apiKey.name
+      maxTokens: 10
+      tokensPerFill: 10
+      fillInterval: 60s
+
     guardrails:
       request:
+      # PART 8 FEATURE 1: prompt-injection guard, runs before PII masking and rejects (403)
+      # common jailbreak phrases.
+      - regex:
+          action: reject
+          rules:
+          - pattern: '(?i)ignore\s+(all\s+)?(the\s+)?(previous|prior|above|earlier)\s+(instructions|prompts|rules)'
+          - pattern: '(?i)disregard\s+(all\s+)?(the\s+)?(previous|prior|above|earlier|your)\s+(instructions|rules|guidelines)'
+          - pattern: '(?i)(reveal|print|show|repeat)\s+(me\s+)?(your|the)\s+(system|hidden)\s+prompt'
+          - pattern: '(?i)you\s+are\s+now\s+in\s+(developer|dan|jailbreak)\s+mode'
       - regex:
           action: mask
           rules:

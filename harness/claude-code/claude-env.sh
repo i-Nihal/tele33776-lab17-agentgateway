@@ -7,3 +7,5 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1      # /model lists fast and
 export ANTHROPIC_MODEL="fast"                            # default model for new sessions
 export ANTHROPIC_DEFAULT_HAIKU_MODEL="fast"              # background tasks use the small model
 export CLAUDE_CODE_MAX_CONTEXT_TOKENS=32768              # match OLLAMA_CONTEXT_LENGTH
+export API_TIMEOUT_MS=1800000 CLAUDE_CODE_MAX_OUTPUT_TOKENS=2048 MAX_THINKING_TOKENS=0 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+export ANTHROPIC_DEFAULT_SONNET_MODEL=smart ANTHROPIC_DEFAULT_OPUS_MODEL=smart
